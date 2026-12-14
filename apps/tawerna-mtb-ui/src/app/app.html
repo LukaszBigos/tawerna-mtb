@@ -16,8 +16,14 @@
 <main class="tavern-page relative min-h-screen">
   <div class="page-frame lg:ml-72 transition-all duration-300">
     <header class="masthead">
-      <a class="brand-lockup" href="#home-section" [attr.aria-label]="'brand.name' | translate">
-        <span class="brand-initials" aria-hidden="true">T<span>M</span></span>
+      <a
+        class="brand-lockup"
+        href="https://www.youtube.com/@TawernaMTB"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="('brand.name' | translate) + ' — YouTube'"
+      >
+        <img class="brand-logo" src="/tawerna-mtb-youtube-logo.jpg" alt="" />
         <span class="brand-copy">
           <span class="brand-name">{{ 'brand.name' | translate }}</span>
           <span class="brand-caption">{{ 'sidebar.tagline' | translate }}</span>
@@ -84,17 +90,6 @@
       </div>
     </section>
 
-    <section id="garage-section" class="garage-section" aria-labelledby="garage-title">
-      <app-garage></app-garage>
-    </section>
-
-    <footer class="trail-footer">
-      <span>{{ 'home.footerLine' | translate }}</span>
-      <span class="footer-mark"
-        ><i aria-hidden="true"></i><span>{{ 'home.footerMark' | translate }}</span></span
-      >
-    </footer>
-
     <section id="map-section" class="map-section" aria-labelledby="map-title">
       <div class="map-heading">
         <div>
@@ -110,5 +105,16 @@
         <app-dashboard></app-dashboard>
       </div>
     </section>
+
+    <section id="garage-section" class="garage-section" aria-labelledby="garage-title">
+      <app-garage></app-garage>
+    </section>
+
+    <footer class="trail-footer">
+      <span>{{ 'home.footerLine' | translate }}</span>
+      <span class="footer-mark"
+        ><i aria-hidden="true"></i><span>{{ 'home.footerMark' | translate }}</span></span
+      >
+    </footer>
   </div>
 </main>
