@@ -53,6 +53,7 @@
   min-height: 104px;
   align-items: center;
   justify-content: space-between;
+  padding-left: 48px;
   border-bottom: 1px solid rgb(243 232 210 / 22%);
 }
 
@@ -60,25 +61,18 @@
   display: inline-flex;
   align-items: center;
   gap: 14px;
+  cursor: pointer;
   color: inherit;
   text-decoration: none;
 }
 
-.brand-initials {
-  display: grid;
-  width: 48px;
+.brand-logo {
+  display: block;
+  width: 64px;
   aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid var(--copper);
+  flex: 0 0 64px;
   border-radius: 50%;
-  color: var(--paper);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 20px;
-}
-
-.brand-initials span {
-  margin-left: -3px;
-  color: var(--copper);
+  object-fit: cover;
 }
 
 .brand-copy {
@@ -428,7 +422,9 @@ h1 {
   }
 
   .masthead {
-    min-height: 84px;
+    min-height: 140px;
+    padding-top: 56px;
+    padding-left: 0;
   }
 
   .masthead-note {
@@ -480,9 +476,9 @@ h1 {
     gap: 9px;
   }
 
-  .brand-initials {
-    width: 42px;
-    font-size: 18px;
+  .brand-logo {
+    width: 48px;
+    flex-basis: 48px;
   }
 
   .brand-name {

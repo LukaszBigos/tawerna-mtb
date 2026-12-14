@@ -60,7 +60,7 @@ type AddEntryMode = 'choice' | 'location' | 'trail';
               <button
                 type="button"
                 (click)="startLocation()"
-                class="group rounded-lg border border-emerald-900 bg-emerald-950/40 p-5 text-left transition hover:border-emerald-500 hover:bg-emerald-950/80"
+                class="group cursor-pointer rounded-lg border border-emerald-900 bg-emerald-950/40 p-5 text-left transition hover:border-emerald-500 hover:bg-emerald-950/80"
               >
                 <span class="text-2xl" aria-hidden="true">⛰️</span>
                 <span class="mt-4 block font-semibold">{{ 'add.locationChoice' | translate }}</span>
@@ -71,7 +71,7 @@ type AddEntryMode = 'choice' | 'location' | 'trail';
               <button
                 type="button"
                 (click)="startTrail()"
-                class="group rounded-lg border border-emerald-900 bg-emerald-950/40 p-5 text-left transition hover:border-emerald-500 hover:bg-emerald-950/80"
+                class="group cursor-pointer rounded-lg border border-emerald-900 bg-emerald-950/40 p-5 text-left transition hover:border-emerald-500 hover:bg-emerald-950/80"
               >
                 <span class="text-2xl" aria-hidden="true">🚵</span>
                 <span class="mt-4 block font-semibold">{{ 'add.trailChoice' | translate }}</span>
