@@ -66,6 +66,7 @@ This initial policy protects every write operation with `ROLE_ADMIN`. User-submi
 1. Set the required `API_ADMIN_PASSWORD` environment variable; `API_ADMIN_USERNAME` is optional and defaults to `admin`. Keep these credentials out of the repository.
 2. Configure your PostgreSQL database credentials.
 3. Run the application via your IDE or `./gradlew bootRun`.
+4. To load or reset the local sample locations and trails, run `bash apps/tawerna-mtb-api/scripts/seed-dev-data.sh` after the API has started. This command replaces the locations and trails in the configured development database; it is no longer run automatically on every API startup.
 
 Location and bike reads remain public. The frontend has a temporary administrator sign-in that checks credentials through `GET /api/v1/auth/admin-check`. After sign-in, credentials stay in browser memory until logout or tab close. Location and trail writes send HTTP Basic credentials and a CSRF token; the browser gets the token from `GET /api/v1/csrf`, keeps the returned session cookie, then sends the token in the `X-CSRF-TOKEN` header. This temporary setup is for local development; do not use it over an unencrypted network.
 
