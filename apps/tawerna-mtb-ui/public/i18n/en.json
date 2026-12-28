@@ -1,6 +1,19 @@
 {
   "brand": { "name": "Tawerna MTB" },
   "language": { "label": "Language" },
+  "auth": {
+    "title": "Administrator sign in",
+    "description": "This is temporary technical sign-in. Credentials stay in memory until you close this tab.",
+    "username": "Username",
+    "password": "Password",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "checking": "Checking…",
+    "cancel": "Cancel",
+    "close": "Close sign in",
+    "invalidCredentials": "Incorrect username or password.",
+    "loginFailed": "Could not connect to the API. Please try again."
+  },
   "nav": {
     "toggleMenu": "Open menu",
     "closeMenu": "Close menu",

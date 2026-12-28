@@ -1,6 +1,19 @@
 {
   "brand": { "name": "Tawerna MTB" },
   "language": { "label": "Język" },
+  "auth": {
+    "title": "Logowanie administratora",
+    "description": "To tymczasowe logowanie techniczne. Dane są przechowywane tylko do zamknięcia karty.",
+    "username": "Login",
+    "password": "Hasło",
+    "login": "Zaloguj",
+    "logout": "Wyloguj",
+    "checking": "Sprawdzanie…",
+    "cancel": "Anuluj",
+    "close": "Zamknij logowanie",
+    "invalidCredentials": "Nieprawidłowy login lub hasło.",
+    "loginFailed": "Nie udało się połączyć z API. Spróbuj ponownie."
+  },
   "nav": {
     "toggleMenu": "Otwórz menu",
     "closeMenu": "Zamknij menu",

@@ -18,8 +18,8 @@ class CorsConfig {
                         "http://127.0.0.1:4200"
                     )
                     .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
-                    .allowedHeaders("*")
-                    .allowCredentials(false)
+                    .allowedHeaders("Authorization", "Content-Type", "X-CSRF-TOKEN")
+                    .allowCredentials(true)
             }
         }
     }
