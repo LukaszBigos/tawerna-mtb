@@ -1,6 +1,8 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, finalize, tap } from 'rxjs';
+import { Observable, finalize, switchMap, tap } from 'rxjs';
+import { CsrfTokenService } from './csrf-token.service';
+import { AdminAuthService } from './admin-auth.service';
 import {
   CreateLocationRequest,
   CreateTrailRequest,
@@ -12,6 +14,8 @@ import {
 })
 export class LocationService {
   private readonly http = inject(HttpClient);
+  private readonly csrfTokenService = inject(CsrfTokenService);
+  private readonly adminAuthService = inject(AdminAuthService);
 
   public readonly locations = signal<Location[]>([]);
   public readonly selectedLocation = signal<Location | null>(null);
@@ -33,15 +37,16 @@ export class LocationService {
 
   public createLocation(request: CreateLocationRequest): Observable<Location> {
     this.error.set(null);
-    return this.http
-      .post<Location>('http://localhost:8080/api/v1/locations', request)
+    return this.createWithCsrfToken<Location>('http://localhost:8080/api/v1/locations', request)
       .pipe(tap((location) => this.locations.update((locations) => [...locations, location])));
   }
 
   public createTrail(locationId: number, request: CreateTrailRequest): Observable<Location> {
     this.error.set(null);
-    return this.http
-      .post<Location>(`http://localhost:8080/api/v1/locations/${locationId}/trails`, request)
+    return this.createWithCsrfToken<Location>(
+      `http://localhost:8080/api/v1/locations/${locationId}/trails`,
+      request,
+    )
       .pipe(
         tap((updatedLocation) =>
           this.locations.update((locations) =>
@@ -51,6 +56,21 @@ export class LocationService {
           ),
         ),
       );
+  }
+
+  private createWithCsrfToken<T>(url: string, body: unknown): Observable<T> {
+    return this.csrfTokenService.getToken().pipe(
+      switchMap((token) => {
+        const authorization = this.adminAuthService.getAuthorizationHeader();
+        return this.http.post<T>(url, body, {
+          withCredentials: true,
+          headers: {
+            'X-CSRF-TOKEN': token,
+            ...(authorization ? { Authorization: authorization } : {}),
+          },
+        });
+      }),
+    );
   }
 
   public selectLocation(location: Location): void {

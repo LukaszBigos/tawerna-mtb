@@ -13,6 +13,15 @@
   ></app-add-entry-dialog>
 }
 
+@defer (when isAdminLoginOpen()) {
+  @if (isAdminLoginOpen()) {
+    <app-admin-login-dialog
+      (closeRequested)="closeAdminLogin()"
+      (loginSucceeded)="onAdminLoginSucceeded()"
+    ></app-admin-login-dialog>
+  }
+}
+
 <main class="tavern-page relative min-h-screen">
   <div class="page-frame lg:ml-72 transition-all duration-300">
     <header class="masthead">
@@ -29,19 +38,46 @@
           <span class="brand-caption">{{ 'sidebar.tagline' | translate }}</span>
         </span>
       </a>
-      <div class="language-switcher" role="group" [attr.aria-label]="'language.label' | translate">
-        @for (language of languages; track language.code) {
+      <div class="flex items-center gap-3">
+        @if (adminAuthService.isAuthenticated()) {
+          <div class="flex items-center gap-2 text-sm text-emerald-200">
+            <span>{{ adminAuthService.username() }}</span>
+            <button
+              type="button"
+              class="rounded-md border border-emerald-700/70 px-3 py-2 text-xs hover:bg-emerald-900/50"
+              (click)="logoutAdmin()"
+            >
+              {{ 'auth.logout' | translate }}
+            </button>
+          </div>
+        } @else {
           <button
             type="button"
-            class="language-option"
-            [class.is-active]="(translate.currentLang() ?? 'pl') === language.code"
-            [attr.aria-label]="language.label"
-            [title]="language.label"
-            (click)="setLanguage(language.code)"
+            class="rounded-md border border-emerald-700/70 px-3 py-2 text-xs text-zinc-100 hover:bg-emerald-900/50"
+            (click)="openAdminLogin()"
           >
-            <span aria-hidden="true">{{ language.flag }}</span>
+            {{ 'auth.login' | translate }}
           </button>
         }
+
+        <div
+          class="language-switcher"
+          role="group"
+          [attr.aria-label]="'language.label' | translate"
+        >
+          @for (language of languages; track language.code) {
+            <button
+              type="button"
+              class="language-option"
+              [class.is-active]="(translate.currentLang() ?? 'pl') === language.code"
+              [attr.aria-label]="language.label"
+              [title]="language.label"
+              (click)="setLanguage(language.code)"
+            >
+              <span aria-hidden="true">{{ language.flag }}</span>
+            </button>
+          }
+        </div>
       </div>
     </header>
 
